@@ -277,8 +277,22 @@
   <div class="footer-bottom">
     <span>&copy; 2026 Regan Odhiambo Ayiecho &middot; All rights reserved</span>
     <span>Built with purpose &middot; Powered by persistence</span>
+    <a id="owner-dots" href="https://rayiecho-backend.reaganayiecho.workers.dev/admin" aria-label="Admin" title="Admin" hidden style="color:inherit;text-decoration:none;letter-spacing:2px;font-weight:700;opacity:.55;padding:0 .2rem">&middot;&middot;&middot;</a>
   </div>
 </footer>
+<script>
+/* The admin dots show only on Regan's own devices: turned on from the admin (#owner-on), off with #owner-off. */
+(function () {
+  try {
+    var h = location.hash;
+    if (h === '#owner-on' || h === '#owner-off') {
+      if (h === '#owner-on') localStorage.setItem('rayiecho-owner', '1'); else localStorage.removeItem('rayiecho-owner');
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    if (localStorage.getItem('rayiecho-owner') === '1') document.getElementById('owner-dots').hidden = false;
+  } catch (e) {}
+})();
+</script>
 
 <script>
 (function () {
